@@ -1,0 +1,24 @@
+subject_definitions:
+<Video 1> is the source video being edited and the authority for its performance, visual structure, and timing.
+<Subject 1> is the {TARGET_1_NOUN: man / woman / character} from <Picture 1>, keeping the referenced face and wearing the reference costume instead of {SOURCE_1_CLOTHING: e.g. the source dark red suit}: {TARGET_1_APPEARANCE_CARD: 40-80 words - hair color and style with hair ornaments, notable face details, costume layers from top to bottom with colors and patterns, signature accessories, footwear}. <Picture 1> provides only this character's identity and costume; pose, framing, and background come from <Video 1>. This character replaces only {SOURCE_1_ID_BY_CLOTHING: e.g. the man in the dark red suit} in <Video 1>.
+
+summary:
+[video editing + reference generation + audio reuse] The target video is an edited version of <Video 1>. Replace {SOURCE_1_ID_BY_CLOTHING} with <Subject 1> in the full reference costume, keep the source environment, visual style, shot structure, and soundtrack, and remove {OVERLAYS_TO_REMOVE: measured, e.g. overlaid subtitles and the logo in the upper-right corner}.
+
+retention_analysis:
+<Video 1>: partially_preserved - only the mapped appearance and designated overlays are edited; preserve the source performance, environment, visual structure, and timing.
+<Subject 1>: fully_preserved - retain the identity, hairstyle, costume, and accessories defined by <Picture 1> while following the mapped source performer.
+Source audio: fully_copy - reuse the complete synchronized source soundtrack as the complete final audio track without trimming, replacement, or added layers.
+
+detailed_description:
+The target video keeps the source's {SCENE: 8-20 words - the real place and its main visible elements, e.g. live TV music-show stage: a dotted LED wall, round red stage lights, and a glossy floor} in every frame. Lighting only tints the image and never changes costume colors.
+{WHO_SENTENCE: one sentence - '<Subject 1>, the <5-12 word short look>,' where the character is in frame, which way the character faces, and one rough action of max 8 words}
+{PARTIAL_SENTENCE: keep only when the character is seen from behind, hidden, or cropped - 'Wherever any part of <Subject 1> shows, even only <the parts visible from that side>, it is <Subject 1>'s <hair and costume parts, named concretely>.' Otherwise delete this line}
+{SHOT_LINES: the filled [Shot] lines from shots/<id>.txt, one per line, times unchanged; delete this line when scan measured one continuous shot}
+These notes only identify who is visible, where they are, which way they face, and the background; every movement, gesture, expression, lip movement, and its exact timing follows <Video 1>. Keep the reference costume complete whenever <Subject 1> is visible, letting sleeves, hems, hair, and accessories move naturally with the copied motion. <Subject 1> appears only where the mapped source performer appears and moves the mouth only as that performer does, adding no lip-sync to backing vocals. Keep the source editing exactly: every existing cut at its original time, no added or merged cuts, and the original speed. Remove {OVERLAYS_TO_REMOVE}, naturally restoring the covered image with temporal consistency and without cropping, zooming, blurring, or covering it. Keep the complete source soundtrack synchronized throughout.
+
+overall_soundscape:
+Retain the source ambience and physical sound effects at their original timing and levels as part of the reused soundtrack.
+
+non_diegetic_music:
+Retain the original source music with its existing synchronization, rhythm, and dynamics.
