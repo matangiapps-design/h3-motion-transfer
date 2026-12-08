@@ -144,3 +144,8 @@ Hermes 会按顺序完成：
 ## 许可
 
 MIT，见 [LICENSE](LICENSE)。工作流里用到的模型和插件各有自己的许可，使用前请自行确认。
+
+
+## Still photo to motion (5-second clips)
+
+For animating still images rather than replacing a person in an existing video, see [Photo-to-Motion: 5-second devotional clips](docs/photo-to-motion-5s.md). This is a separate image-to-video workflow and requires a configured image-to-video provider; the H3 video character-swap backend does not animate still photos on its own.
