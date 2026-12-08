@@ -68,3 +68,21 @@ If streams do not match, re-encode to a common H.264/AAC MP4 profile before conc
 ## Important status
 
 This document specifies the workflow and acceptance criteria. It does not claim that videos have been rendered. Generation requires a configured image-to-video provider and the source images to be available to that runtime.
+
+
+## Run it from GitHub Actions
+
+The repository now includes an executable batch renderer:
+- `scripts/photo_to_motion.py`
+- `requirements-photo-to-motion.txt`
+- `.github/workflows/photo-to-motion.yml`
+
+Setup once:
+1. Add a fal.ai API key as a GitHub Actions secret named `FAL_KEY` (Repository Settings → Secrets and variables → Actions).
+2. Add the devotional source photos to `input/images/` in numeric order (for example `001.jpg`, `002.jpg`). Keep the repository private because these are personal photos.
+3. Open the Actions tab, select **Photo to 5-second devotional clips**, and choose **Run workflow**.
+4. When the job finishes, download the `devotional-5-second-clips` artifact. It contains one 5-second MP4 per input image.
+
+Optional repository variable `FAL_MODEL` can override the default image-to-video endpoint. The renderer trims and validates every downloaded result to 5.00 seconds and exports vertical 1080×1920 H.264 MP4 files. A failed provider request stops the job rather than silently producing a still-image slideshow.
+
+The GitHub workflow is committed but has not been run: the private source photos and `FAL_KEY` secret are not present in this repository session.
