@@ -3,3 +3,8 @@ __pycache__/
 .DS_Store
 runs/
 _dry/
+
+# Private source photos and generated video outputs
+input/images/*
+!input/images/.gitkeep
+output/
